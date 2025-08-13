@@ -1,0 +1,28 @@
+<!-- src/main/resources/templates/index.html -->
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/header :: head('Boardly 홈')}"></th:block>
+</head>
+<body>
+<th:block th:replace="~{fragments/header :: header}"></th:block>
+
+<main class="container" style="max-width:900px; margin:2rem auto;">
+    <section style="margin-bottom:1.5rem;">
+        <h2>최근 게시글</h2>
+        <div th:if="${#lists.isEmpty(postList)}">아직 게시글이 없습니다.</div>
+        <ul th:if="${!#lists.isEmpty(postList)}" style="padding-left:1rem;">
+            <li th:each="post : ${postList}">
+                <a th:href="@{|/posts/${post.id}|}" th:text="${post.title}">게시글 제목</a>
+                <small style="color:#666;">&nbsp;by <span th:text="${post.authorName}">작성자</span></small>
+            </li>
+        </ul>
+    </section>
+    <section>
+        <a th:href="@{/posts/new}" class="btn btn-primary">글쓰기</a>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

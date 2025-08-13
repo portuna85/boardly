@@ -1,0 +1,17 @@
+<!-- src/main/resources/templates/fragments/header.html -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title}">Boardly</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- 필요 시 CSS/JS 링크 -->
+</th:block>
+
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="header">
+    <header class="container">
+        <h1><a th:href="@{/}">Boardly</a></h1>
+        <nav>
+            <a th:href="@{/login}">로그인</a>
+            <a th:href="@{/signup}">회원가입</a>
+        </nav>
+    </header>
+</th:block>
